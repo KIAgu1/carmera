@@ -1,110 +1,4 @@
-
-                        <!DOCTYPE html>
-                        <html lang="en">
-                        <head>
-                            <meta charset="UTF-8">
-                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-							<style>
-								body {
-									background-color: white; /* Ensure the iframe has a white background */
-								}
-
-								
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: #000;
-            color: #fff;
-            font-family: 'Noto Sans KR', sans-serif;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-        }
-        #container {
-            position: relative;
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-        }
-        #videoElement {
-            display: none; 
-        }
-        #canvasElement {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        
-        /* 모바일용 촬영 버튼 */
-        #captureBtn {
-            position: absolute;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            background-color: rgba(255, 255, 255, 0.8);
-            border: 5px solid #fff;
-            box-shadow: 0 0 15px rgba(0,0,0,0.5);
-            z-index: 10;
-            cursor: pointer;
-        }
-        #captureBtn:active {
-            background-color: rgba(200, 200, 200, 0.8);
-            transform: translateX(-50%) scale(0.95);
-        }
-
-        /* 카메라 전환 버튼 */
-        #switchCamBtn {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            padding: 10px 15px;
-            background-color: rgba(0, 0, 0, 0.6);
-            color: #fff;
-            border: 1px solid #fff;
-            border-radius: 8px;
-            font-family: 'Noto Sans KR', sans-serif;
-            font-size: 14px;
-            z-index: 20;
-            cursor: pointer;
-            backdrop-filter: blur(5px);
-        }
-        #switchCamBtn:active {
-            background-color: rgba(255, 255, 255, 0.3);
-        }
-
-        /* 화면 안내 텍스트 덮어씌우기용 투명 레이어 */
-        #overlay {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none; /* 터치 통과 (아래 버튼들을 누르기 위해) */
-            z-index: 5;
-            padding: 20px;
-            box-sizing: border-box;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
-        }
-        .text-row { margin-bottom: 10px; }
-        .yellow { color: #ffe600; font-size: 20px; font-weight: 700; }
-        .green { color: #00ff40; font-size: 18px; font-weight: 500; }
-        .white { color: #ffffff; font-size: 16px; font-weight: 500; margin-top: 20px; }
-        
-        #loadingMsg {
-            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            background: rgba(0,0,0,0.8); padding: 20px; border-radius: 10px;
-            text-align: center; z-index: 30; display: none;
-        }
-    
-
-							</style>
-                        </head>
-                        <body>
-                            <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
@@ -119,82 +13,42 @@
     
     <style>
         body {
-            margin: 0;
-            padding: 0;
-            background-color: #000;
-            color: #fff;
-            font-family: 'Noto Sans KR', sans-serif;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
+            margin: 0; padding: 0; background-color: #000; color: #fff;
+            font-family: 'Noto Sans KR', sans-serif; overflow: hidden;
+            display: flex; flex-direction: column; height: 100vh;
         }
         #container {
-            position: relative;
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
+            position: relative; flex: 1; display: flex;
+            justify-content: center; align-items: center; overflow: hidden;
         }
-        #videoElement {
-            display: none; 
-        }
+        #videoElement { display: none; }
         #canvasElement {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+            position: absolute; width: 100%; height: 100%; object-fit: cover;
         }
         
-        /* 모바일용 촬영 버튼 */
+        /* 촬영 버튼 */
         #captureBtn {
-            position: absolute;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            background-color: rgba(255, 255, 255, 0.8);
-            border: 5px solid #fff;
-            box-shadow: 0 0 15px rgba(0,0,0,0.5);
-            z-index: 10;
-            cursor: pointer;
+            position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+            width: 80px; height: 80px; border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.8); border: 5px solid #fff;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5); z-index: 10; cursor: pointer;
         }
         #captureBtn:active {
-            background-color: rgba(200, 200, 200, 0.8);
-            transform: translateX(-50%) scale(0.95);
+            background-color: rgba(200, 200, 200, 0.8); transform: translateX(-50%) scale(0.95);
         }
 
         /* 카메라 전환 버튼 */
         #switchCamBtn {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            padding: 10px 15px;
-            background-color: rgba(0, 0, 0, 0.6);
-            color: #fff;
-            border: 1px solid #fff;
-            border-radius: 8px;
-            font-family: 'Noto Sans KR', sans-serif;
-            font-size: 14px;
-            z-index: 20;
-            cursor: pointer;
-            backdrop-filter: blur(5px);
-        }
-        #switchCamBtn:active {
-            background-color: rgba(255, 255, 255, 0.3);
+            position: absolute; top: 20px; right: 20px; padding: 10px 15px;
+            background-color: rgba(0, 0, 0, 0.6); color: #fff; border: 1px solid #fff;
+            border-radius: 8px; font-family: 'Noto Sans KR', sans-serif; font-size: 14px;
+            z-index: 20; cursor: pointer; backdrop-filter: blur(5px);
         }
 
-        /* 화면 안내 텍스트 덮어씌우기용 투명 레이어 */
+        /* 정보 텍스트 */
         #overlay {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none; /* 터치 통과 (아래 버튼들을 누르기 위해) */
-            z-index: 5;
-            padding: 20px;
-            box-sizing: border-box;
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 5; padding: 20px; box-sizing: border-box;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
         }
         .text-row { margin-bottom: 10px; }
@@ -202,10 +56,27 @@
         .green { color: #00ff40; font-size: 18px; font-weight: 500; }
         .white { color: #ffffff; font-size: 16px; font-weight: 500; margin-top: 20px; }
         
-        #loadingMsg {
-            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            background: rgba(0,0,0,0.8); padding: 20px; border-radius: 10px;
-            text-align: center; z-index: 30; display: none;
+        /* 메시지 창 공통 스타일 */
+        .modal {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); display: none; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 30; text-align: center;
+        }
+        
+        /* 다운로드 전용 화면 */
+        #downloadLinkBtn {
+            display: inline-block; padding: 15px 30px; margin: 20px 0;
+            background-color: #00ff40; color: #000; font-size: 20px; font-weight: bold;
+            border-radius: 10px; text-decoration: none; cursor: pointer;
+        }
+        #nextBtn {
+            padding: 10px 20px; background-color: #555; color: #fff;
+            border: none; border-radius: 5px; font-size: 16px; margin-top: 20px; cursor: pointer;
+        }
+        
+        #warningMsg {
+            position: absolute; bottom: 120px; width: 100%; text-align: center;
+            color: #ff6b6b; font-size: 14px; font-weight: bold; z-index: 10; pointer-events: none;
         }
     </style>
 </head>
@@ -215,10 +86,8 @@
         <video id="videoElement" autoplay playsinline></video>
         <canvas id="canvasElement"></canvas>
         
-        <!-- 카메라 전환 버튼 -->
         <button id="switchCamBtn">🔄 카메라 변경</button>
 
-        <!-- 화면 안내 글씨들 -->
         <div id="overlay">
             <div id="statusText" class="text-row yellow">제스처: 로딩중...</div>
             <div id="progressText" class="text-row yellow">진행률: 0 / 250</div>
@@ -227,16 +96,28 @@
             <div id="guideText" class="text-row white">조건을 맞춘 후 아래 버튼을 터치하세요</div>
         </div>
 
+        <div id="warningMsg">⚠️ 카카오톡 내장 브라우저에서는 저장이 안 됩니다.<br>반드시 사파리/크롬으로 열어주세요.</div>
+
         <button id="captureBtn"></button>
         
-        <div id="loadingMsg">
-            <h3>압축 및 저장 중...</h3>
-            <p>잠시만 기다려주세요 (화면을 끄지 마세요)</p>
+        <!-- 로딩 화면 -->
+        <div id="loadingModal" class="modal">
+            <h3>파일 압축 중...</h3>
+            <p>메모리 용량에 따라 5~10초 소요됩니다.<br>화면을 끄지 마세요.</p>
+        </div>
+
+        <!-- 다운로드 화면 -->
+        <div id="downloadModal" class="modal">
+            <h2 style="color: #ffe600;">촬영 완료!</h2>
+            <p>아래 버튼을 눌러 사진 압축파일을 저장하세요.</p>
+            <!-- 실제 다운로드를 발생시키는 링크 버튼 -->
+            <a id="downloadLinkBtn">저장하기</a>
+            <button id="nextBtn">다음 제스처 촬영 넘어가기 ➔</button>
         </div>
     </div>
 
     <script>
-        // ===== 1. 기본 설정 =====
+        // 기본 설정
         const GESTURES = ["주먹", "보자기", "브이", "엄지척"];
         const HANDS = ["왼손", "오른손"];
         const TARGET_PER_COMBO = 250;
@@ -252,34 +133,35 @@
         const CONDITIONS = [
             { bg: "흰 벽", light: "자연광", dist: "가까이", angle: "정면" },
             { bg: "방 안 배경", light: "실내조명", dist: "가까이", angle: "정면" },
-            { bg: "창문 근처", light: "그림자 있는 조명", dist: "중간", angle: "정면" },
+            { bg: "창문 근처", light: "그림자 조명", dist: "중간", angle: "정면" },
             { bg: "흰 벽", light: "자연광", dist: "중간", angle: "45도" },
             { bg: "방 안 배경", light: "실내조명", dist: "중간", angle: "45도" },
             { bg: "창문 근처", light: "자연광", dist: "멀리", angle: "정면" },
             { bg: "흰 벽", light: "실내조명", dist: "멀리", angle: "45도" },
-            { bg: "방 안 배경", light: "그림자 있는 조명", dist: "가까이", angle: "45도" },
+            { bg: "방 안 배경", light: "그림자 조명", dist: "가까이", angle: "45도" },
             { bg: "창문 근처", light: "자연광", dist: "중간", angle: "정면" },
             { bg: "흰 벽", light: "실내조명", dist: "멀리", angle: "정면" }
         ];
 
-        // 상태 변수
         let comboIdx = 0;
         let imgCount = 0;
         let zip = new JSZip(); 
         let isProcessing = false; 
 
-        // 카메라 상태 변수
-        let currentFacingMode = 'user'; // 'user'(전면) 또는 'environment'(후면)
+        let currentFacingMode = 'user'; 
         let currentStream = null;
-        let isDrawing = false; // 캔버스 애니메이션 중복 실행 방지용
+        let isDrawing = false; 
 
-        // HTML 요소 가져오기
         const video = document.getElementById('videoElement');
         const canvas = document.getElementById('canvasElement');
         const ctx = canvas.getContext('2d');
         const captureBtn = document.getElementById('captureBtn');
         const switchCamBtn = document.getElementById('switchCamBtn');
-        const loadingMsg = document.getElementById('loadingMsg');
+        
+        const loadingModal = document.getElementById('loadingModal');
+        const downloadModal = document.getElementById('downloadModal');
+        const downloadLinkBtn = document.getElementById('downloadLinkBtn');
+        const nextBtn = document.getElementById('nextBtn');
 
         const statusText = document.getElementById('statusText');
         const progressText = document.getElementById('progressText');
@@ -287,20 +169,15 @@
         const condText2 = document.getElementById('condText2');
         const guideText = document.getElementById('guideText');
 
-        // ===== 2. 카메라 켜기 =====
+        setTimeout(() => { document.getElementById('warningMsg').style.display = 'none'; }, 5000);
+
         async function startCamera() {
-            // 카메라를 전환할 때 기존 스트림(카메라)이 켜져있다면 끕니다.
             if (currentStream) {
                 currentStream.getTracks().forEach(track => track.stop());
             }
-
             try {
                 const stream = await navigator.mediaDevices.getUserMedia({
-                    video: { 
-                        facingMode: currentFacingMode, 
-                        width: { ideal: 1280 }, 
-                        height: { ideal: 720 } 
-                    }
+                    video: { facingMode: currentFacingMode, width: { ideal: 1280 }, height: { ideal: 720 } }
                 });
                 currentStream = stream;
                 video.srcObject = stream;
@@ -308,7 +185,6 @@
                 video.onloadedmetadata = () => {
                     canvas.width = video.videoWidth;
                     canvas.height = video.videoHeight;
-                    // 처음 카메라 킬 때만 렌더링 루프를 시작합니다.
                     if (!isDrawing) {
                         isDrawing = true;
                         requestAnimationFrame(drawLoop);
@@ -316,39 +192,31 @@
                     updateUI();
                 };
             } catch (err) {
-                alert("카메라 권한을 허용해주세요 또는 지원하지 않는 기기입니다!\n" + err);
+                alert("카메라 권한을 허용해주세요!");
             }
         }
 
-        // ===== 카메라 전환 버튼 이벤트 =====
         switchCamBtn.addEventListener('click', () => {
-            // 전면 <-> 후면 상태 변경 후 카메라 다시 켜기
             currentFacingMode = (currentFacingMode === 'user') ? 'environment' : 'user';
             startCamera();
         });
 
-        // ===== 3. 화면 렌더링 루프 =====
         function drawLoop() {
             if (video.videoWidth > 0) {
                 ctx.save();
-                
-                // 전면 카메라일 경우에만 거울처럼 좌우 반전
                 if (currentFacingMode === 'user') {
                     ctx.translate(canvas.width, 0);
                     ctx.scale(-1, 1);
                 }
-                
-                // 글씨 없는 순수한 카메라 화면만 캔버스에 그림
                 ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
                 ctx.restore();
             }
             requestAnimationFrame(drawLoop);
         }
 
-        // ===== 4. UI 텍스트 업데이트 =====
         function updateUI() {
             if (comboIdx >= combinations.length) {
-                statusText.innerText = "모든 촬영이 완료되었습니다!";
+                statusText.innerText = "모든 촬영 완료!";
                 progressText.innerText = "";
                 condText1.innerText = "";
                 condText2.innerText = "수고하셨습니다.";
@@ -369,50 +237,56 @@
             condText2.innerText = `거리: ${cond.dist}  |  각도: ${cond.angle}`;
 
             if (imgCount > 0 && imgCount % CHANGE_STEP === 0) {
-                guideText.innerText = "조건이 변경되었습니다! 확인 후 촬영하세요.";
+                guideText.innerText = "조건 변경! 배경/조명 등을 바꾸고 촬영하세요.";
                 guideText.style.color = "#ff6b6b";
             } else {
-                guideText.innerText = "조건을 맞춘 후 하단 동그란 버튼을 터치하세요";
+                guideText.innerText = "조건을 맞춘 후 버튼을 터치하세요";
                 guideText.style.color = "#ffffff";
             }
         }
 
-        // ===== 5. 파일 저장 처리 (압축 후 다운로드) =====
-        async function saveCurrentComboZip() {
+        async function prepareDownload() {
             isProcessing = true;
-            loadingMsg.style.display = 'block';
+            loadingModal.style.display = 'flex';
             captureBtn.style.display = 'none';
             switchCamBtn.style.display = 'none';
 
             const current = combinations[comboIdx];
             const folderName = `${current.gesture}_${current.hand}`;
             
+            // 압축 파일 생성
             zip.generateAsync({ type: "blob" }).then(function(content) {
-                const link = document.createElement('a');
-                link.href = URL.createObjectURL(content);
-                link.download = `${folderName}.zip`;
-                link.click();
-                
-                zip = new JSZip(); 
-                comboIdx++;
-                imgCount = 0;
-                
-                isProcessing = false;
-                loadingMsg.style.display = 'none';
-                captureBtn.style.display = 'block';
-                switchCamBtn.style.display = 'block';
-                updateUI();
-                
-                alert(`'${folderName}.zip' 파일이 저장되었습니다!\n다음 제스처 촬영을 시작합니다.`);
+                // 다운로드 링크(URL) 생성 후 버튼에 장착
+                const fileURL = URL.createObjectURL(content);
+                downloadLinkBtn.href = fileURL;
+                downloadLinkBtn.download = `${folderName}.zip`;
+                downloadLinkBtn.innerText = `[ ${folderName}.zip ] 저장하기`;
+
+                // 로딩창 끄고 다운로드창 켜기
+                loadingModal.style.display = 'none';
+                downloadModal.style.display = 'flex';
             });
         }
 
-        // ===== 6. 촬영 버튼 이벤트 =====
+        // 다운로드 화면에서 '다음 단계로 넘어가기' 버튼 클릭 시
+        nextBtn.addEventListener('click', () => {
+            zip = new JSZip(); // 메모리 초기화
+            comboIdx++;
+            imgCount = 0;
+            
+            isProcessing = false;
+            downloadModal.style.display = 'none';
+            captureBtn.style.display = 'block';
+            switchCamBtn.style.display = 'block';
+            
+            updateUI();
+        });
+
         captureBtn.addEventListener('click', () => {
             if (isProcessing || comboIdx >= combinations.length) return;
 
-            // 캔버스의 현재 화면을 이미지 데이터로 변환 (화면 방향 그대로 저장됨)
-            const dataURL = canvas.toDataURL('image/jpeg', 0.9);
+            // 모바일 메모리 부족 방지를 위해 이미지 화질을 0.9에서 0.75로 최적화
+            const dataURL = canvas.toDataURL('image/jpeg', 0.75);
             const base64Data = dataURL.split(',')[1];
             
             const fileNum = String(imgCount + 1).padStart(3, '0');
@@ -420,7 +294,6 @@
 
             zip.file(fileName, base64Data, {base64: true});
             
-            // 시각적 피드백 (깜빡임 효과)
             document.body.style.backgroundColor = 'white';
             setTimeout(() => { document.body.style.backgroundColor = 'black'; }, 100);
 
@@ -428,221 +301,11 @@
             updateUI();
 
             if (imgCount >= TARGET_PER_COMBO) {
-                saveCurrentComboZip();
+                prepareDownload();
             }
         });
 
-        // 시작
         startCamera();
     </script>
 </body>
 </html>
-
-
-
-							<script>
-                            	
-        // ===== 1. 기본 설정 =====
-        const GESTURES = ["주먹", "보자기", "브이", "엄지척"];
-        const HANDS = ["왼손", "오른손"];
-        const TARGET_PER_COMBO = 250;
-        const CHANGE_STEP = 25;
-
-        let combinations = [];
-        for (let g of GESTURES) {
-            for (let h of HANDS) {
-                combinations.push({ gesture: g, hand: h });
-            }
-        }
-
-        const CONDITIONS = [
-            { bg: "흰 벽", light: "자연광", dist: "가까이", angle: "정면" },
-            { bg: "방 안 배경", light: "실내조명", dist: "가까이", angle: "정면" },
-            { bg: "창문 근처", light: "그림자 있는 조명", dist: "중간", angle: "정면" },
-            { bg: "흰 벽", light: "자연광", dist: "중간", angle: "45도" },
-            { bg: "방 안 배경", light: "실내조명", dist: "중간", angle: "45도" },
-            { bg: "창문 근처", light: "자연광", dist: "멀리", angle: "정면" },
-            { bg: "흰 벽", light: "실내조명", dist: "멀리", angle: "45도" },
-            { bg: "방 안 배경", light: "그림자 있는 조명", dist: "가까이", angle: "45도" },
-            { bg: "창문 근처", light: "자연광", dist: "중간", angle: "정면" },
-            { bg: "흰 벽", light: "실내조명", dist: "멀리", angle: "정면" }
-        ];
-
-        // 상태 변수
-        let comboIdx = 0;
-        let imgCount = 0;
-        let zip = new JSZip(); 
-        let isProcessing = false; 
-
-        // 카메라 상태 변수
-        let currentFacingMode = 'user'; // 'user'(전면) 또는 'environment'(후면)
-        let currentStream = null;
-        let isDrawing = false; // 캔버스 애니메이션 중복 실행 방지용
-
-        // HTML 요소 가져오기
-        const video = document.getElementById('videoElement');
-        const canvas = document.getElementById('canvasElement');
-        const ctx = canvas.getContext('2d');
-        const captureBtn = document.getElementById('captureBtn');
-        const switchCamBtn = document.getElementById('switchCamBtn');
-        const loadingMsg = document.getElementById('loadingMsg');
-
-        const statusText = document.getElementById('statusText');
-        const progressText = document.getElementById('progressText');
-        const condText1 = document.getElementById('condText1');
-        const condText2 = document.getElementById('condText2');
-        const guideText = document.getElementById('guideText');
-
-        // ===== 2. 카메라 켜기 =====
-        async function startCamera() {
-            // 카메라를 전환할 때 기존 스트림(카메라)이 켜져있다면 끕니다.
-            if (currentStream) {
-                currentStream.getTracks().forEach(track => track.stop());
-            }
-
-            try {
-                const stream = await navigator.mediaDevices.getUserMedia({
-                    video: { 
-                        facingMode: currentFacingMode, 
-                        width: { ideal: 1280 }, 
-                        height: { ideal: 720 } 
-                    }
-                });
-                currentStream = stream;
-                video.srcObject = stream;
-                
-                video.onloadedmetadata = () => {
-                    canvas.width = video.videoWidth;
-                    canvas.height = video.videoHeight;
-                    // 처음 카메라 킬 때만 렌더링 루프를 시작합니다.
-                    if (!isDrawing) {
-                        isDrawing = true;
-                        requestAnimationFrame(drawLoop);
-                    }
-                    updateUI();
-                };
-            } catch (err) {
-                alert("카메라 권한을 허용해주세요 또는 지원하지 않는 기기입니다!\n" + err);
-            }
-        }
-
-        // ===== 카메라 전환 버튼 이벤트 =====
-        switchCamBtn.addEventListener('click', () => {
-            // 전면 <-> 후면 상태 변경 후 카메라 다시 켜기
-            currentFacingMode = (currentFacingMode === 'user') ? 'environment' : 'user';
-            startCamera();
-        });
-
-        // ===== 3. 화면 렌더링 루프 =====
-        function drawLoop() {
-            if (video.videoWidth > 0) {
-                ctx.save();
-                
-                // 전면 카메라일 경우에만 거울처럼 좌우 반전
-                if (currentFacingMode === 'user') {
-                    ctx.translate(canvas.width, 0);
-                    ctx.scale(-1, 1);
-                }
-                
-                // 글씨 없는 순수한 카메라 화면만 캔버스에 그림
-                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-                ctx.restore();
-            }
-            requestAnimationFrame(drawLoop);
-        }
-
-        // ===== 4. UI 텍스트 업데이트 =====
-        function updateUI() {
-            if (comboIdx >= combinations.length) {
-                statusText.innerText = "모든 촬영이 완료되었습니다!";
-                progressText.innerText = "";
-                condText1.innerText = "";
-                condText2.innerText = "수고하셨습니다.";
-                guideText.innerText = "";
-                captureBtn.style.display = 'none';
-                switchCamBtn.style.display = 'none';
-                return;
-            }
-
-            const current = combinations[comboIdx];
-            let condIdx = Math.floor(imgCount / CHANGE_STEP);
-            if (condIdx >= CONDITIONS.length) condIdx = CONDITIONS.length - 1;
-            const cond = CONDITIONS[condIdx];
-
-            statusText.innerText = `제스처: ${current.gesture} / 손: ${current.hand}`;
-            progressText.innerText = `진행률: ${imgCount} / ${TARGET_PER_COMBO}`;
-            condText1.innerText = `배경: ${cond.bg}  |  조명: ${cond.light}`;
-            condText2.innerText = `거리: ${cond.dist}  |  각도: ${cond.angle}`;
-
-            if (imgCount > 0 && imgCount % CHANGE_STEP === 0) {
-                guideText.innerText = "조건이 변경되었습니다! 확인 후 촬영하세요.";
-                guideText.style.color = "#ff6b6b";
-            } else {
-                guideText.innerText = "조건을 맞춘 후 하단 동그란 버튼을 터치하세요";
-                guideText.style.color = "#ffffff";
-            }
-        }
-
-        // ===== 5. 파일 저장 처리 (압축 후 다운로드) =====
-        async function saveCurrentComboZip() {
-            isProcessing = true;
-            loadingMsg.style.display = 'block';
-            captureBtn.style.display = 'none';
-            switchCamBtn.style.display = 'none';
-
-            const current = combinations[comboIdx];
-            const folderName = `${current.gesture}_${current.hand}`;
-            
-            zip.generateAsync({ type: "blob" }).then(function(content) {
-                const link = document.createElement('a');
-                link.href = URL.createObjectURL(content);
-                link.download = `${folderName}.zip`;
-                link.click();
-                
-                zip = new JSZip(); 
-                comboIdx++;
-                imgCount = 0;
-                
-                isProcessing = false;
-                loadingMsg.style.display = 'none';
-                captureBtn.style.display = 'block';
-                switchCamBtn.style.display = 'block';
-                updateUI();
-                
-                alert(`'${folderName}.zip' 파일이 저장되었습니다!\n다음 제스처 촬영을 시작합니다.`);
-            });
-        }
-
-        // ===== 6. 촬영 버튼 이벤트 =====
-        captureBtn.addEventListener('click', () => {
-            if (isProcessing || comboIdx >= combinations.length) return;
-
-            // 캔버스의 현재 화면을 이미지 데이터로 변환 (화면 방향 그대로 저장됨)
-            const dataURL = canvas.toDataURL('image/jpeg', 0.9);
-            const base64Data = dataURL.split(',')[1];
-            
-            const fileNum = String(imgCount + 1).padStart(3, '0');
-            const fileName = `${fileNum}.jpg`;
-
-            zip.file(fileName, base64Data, {base64: true});
-            
-            // 시각적 피드백 (깜빡임 효과)
-            document.body.style.backgroundColor = 'white';
-            setTimeout(() => { document.body.style.backgroundColor = 'black'; }, 100);
-
-            imgCount++;
-            updateUI();
-
-            if (imgCount >= TARGET_PER_COMBO) {
-                saveCurrentComboZip();
-            }
-        });
-
-        // 시작
-        startCamera();
-    
-
-							</script>
-                        </body>
-                        </html>
-                    
